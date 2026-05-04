@@ -1,41 +1,63 @@
-# 💳 Credit Card Fraud Detection
+# Credit Card Fraud Detection
 
-Detect fraudulent credit card transactions using both **supervised** and **unsupervised** machine learning techniques.
+This project explores fraud detection on the Kaggle credit card transactions dataset using both supervised and unsupervised machine learning workflows.
 
----
+## Overview
 
-## 📁 Dataset
+The repository contains two notebooks:
 
-**Source:** [Kaggle - Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)  
-- **Records:** 284,807  
-- **Frauds:** 492 (0.172%)  
-- **Features:** 30 anonymized PCA features + Time + Amount  
-- **Target Variable:** `Class` (1 = Fraud, 0 = Not Fraud)
+- [credit_card_fraud_detection_supervised.ipynb](credit_card_fraud_detection_supervised.ipynb) for labeled classification experiments.
+- [credit_card_fraud_detection_unsupervised.ipynb](credit_card_fraud_detection_unsupervised.ipynb) for anomaly-detection approaches.
 
----
+Saved model artifacts are included for quick reuse:
 
-## 🧰 Tools and Libraries
+- [random_forest_model.joblib](random_forest_model.joblib)
+- [isolation_forest_model.pkl](isolation_forest_model.pkl)
+- [one_class_svm.pkl](one_class_svm.pkl)
+- [local_outlier_factor.pkl](local_outlier_factor.pkl)
 
-- Python
-- NumPy, Pandas
-- Matplotlib, Seaborn
-- Scikit-learn
-- imbalanced-learn (for supervised version)
-- Joblib (for saving models)
+## Dataset
 
----
+Source: [Kaggle - Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
 
-## 🧠 Approaches
+- 284,807 transactions
+- 492 fraud cases, or 0.172%
+- 30 anonymized PCA features plus `Time` and `Amount`
+- Target column: `Class` where `1` means fraud and `0` means legitimate
 
-### ✅ Supervised Learning  
-Detect fraud using labeled data. Algorithms used:
+## Methods
+
+Supervised learning techniques used in the notebook:
+
 - Logistic Regression
 - Decision Tree
 - Random Forest
 - XGBoost
 
-### ✅ Unsupervised Learning  
-Detect fraud as anomalies without using labels in training. Algorithms used:
+Unsupervised learning techniques used in the notebook:
+
 - Isolation Forest
 - One-Class SVM
 - Local Outlier Factor
+
+## Requirements
+
+- Python 3
+- NumPy
+- Pandas
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- imbalanced-learn
+- Joblib
+
+## How to Run
+
+1. Open the notebook you want to explore in VS Code or Jupyter.
+2. Make sure `creditcard.csv` is in the project folder.
+3. Run the cells in order to reproduce the preprocessing, training, and evaluation steps.
+
+## Notes
+
+- The dataset is highly imbalanced, so accuracy alone is not a useful metric.
+- Precision, recall, F1-score, and confusion matrix results are more informative for fraud detection.
